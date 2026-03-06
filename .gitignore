@@ -1,0 +1,18 @@
+# aip virtualenvs
+aip-venv/
+.env
+venv/
+.venv/
+env/
+# typical python build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+build/
+dist/
+*.egg-info/
+.eggs/
+# OS and editor junk
+.DS_Store
+Thumbs.db

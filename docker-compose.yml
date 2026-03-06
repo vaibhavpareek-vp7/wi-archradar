@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  aip:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://aip:aip@postgres:5432/aip
+    depends_on:
+      - postgres
+    volumes:
+      - repo_cache:/tmp/aip_repos
+      - .:/app
+    env_file:
+      - .env
+
+  postgres:
+    image: ankane/pgvector:v0.5.1
+    environment:
+      - POSTGRES_DB=aip
+      - POSTGRES_USER=aip
+      - POSTGRES_PASSWORD=aip
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
+  repo_cache:
